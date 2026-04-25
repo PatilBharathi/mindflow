@@ -1,6 +1,7 @@
 from dotenv import load_dotenv
 load_dotenv()
 
+import os
 import streamlit as st
 import anthropic
 import json
@@ -265,7 +266,8 @@ Always end with a ✨ emoji tip or reflection question."""
 # ─────────────────────────────────────────────
 @st.cache_resource
 def get_client():
-    return anthropic.Anthropic()
+    api_key = st.secrets.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_API_KEY")
+    return anthropic.Anthropic(api_key=api_key)
 
 # ─────────────────────────────────────────────
 # CRISIS KEYWORDS
